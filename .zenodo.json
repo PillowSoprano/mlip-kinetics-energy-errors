@@ -1,0 +1,14 @@
+{
+  "title": "Energy errors on transition paths predict kinetic errors of machine-learned potentials: code and data",
+  "upload_type": "software",
+  "description": "Code and data for the article of the same title. Includes kinaudit, a NumPy-only package that computes the energy-error contrast and the path spread of a machine-learned interatomic potential from single-point energies; the simulation and analysis scripts; DFT single-point energies; and the numerical values behind every figure and table.",
+  "creators": [
+    {
+      "name": "Yu, Xiyao",
+      "affiliation": "School of Chemistry, Chemical Engineering and Biotechnology, Nanyang Technological University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["machine-learned interatomic potentials", "rate theory", "transition-path theory", "ionic diffusion", "uncertainty quantification"],
+  "version": "1.1.0"
+}

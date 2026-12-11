@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinaudit"
+version = "1.1.0"
+description = "Energy-error contrast and path spread: a kinetic check of machine-learned potentials from single-point energies"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT (code); CC BY 4.0 (data)"}
+authors = [{name = "Xiyao Yu", email = "xyu029@e.ntu.edu.sg"}]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+kinaudit = "kinaudit.cli:main"
+
+[project.urls]
+Repository = "https://github.com/PillowSoprano/mlip-kinetics-energy-errors"
+
+[tool.setuptools]
+packages = ["kinaudit"]
+
+[tool.setuptools.package-data]
+kinaudit = ["data/*.csv"]

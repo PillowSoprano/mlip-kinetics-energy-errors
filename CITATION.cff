@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this software or data, please cite both the paper and this archive.
-title: "Predicting the sign and size of kinetic errors in machine-learned potentials from single-point energies: code and data"
+title: "Energy errors on transition paths predict kinetic errors of machine-learned potentials: code and data"
 authors:
   - family-names: Yu
     given-names: Xiyao
@@ -9,10 +9,11 @@ authors:
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 repository-code: "https://github.com/PillowSoprano/mlip-kinetics-energy-errors"
-version: "1.0.0"
+version: "1.1.0"
+# doi: 10.5281/zenodo.XXXXXXX     <- add the concept DOI once Zenodo has minted it
 references:
   - type: article
-    title: "Predicting the Sign and Size of Kinetic Errors in Machine-Learned Potentials from Single-Point Energies"
+    title: "Energy errors on transition paths predict kinetic errors of machine-learned potentials"
     authors:
       - family-names: Yu
         given-names: Xiyao

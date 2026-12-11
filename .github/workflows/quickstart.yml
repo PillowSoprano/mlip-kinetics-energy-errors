@@ -1,0 +1,18 @@
+name: quickstart
+on: [push, pull_request]
+jobs:
+  quickstart:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ".[test]"
+      - run: python examples/minimal.py
+      - run: kinaudit --example
+      - run: pytest -q tests
