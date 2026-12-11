@@ -129,8 +129,11 @@ python bracket_check.py
 cd research_extensions/work_weighted && python flux_checks.py
 ```
 
-Alanine dipeptide needs OpenMM 8.6 and PyTorch; Li<sub>3</sub>OCl needs MACE and PyTorch; the universal potentials
-need mace-torch, chgnet, matgl and, in a separate environment, mattersim. Analyses that read derived data only, such as
+Alanine dipeptide needs OpenMM 8.6 and PyTorch. The MACE models of Li<sub>3</sub>OCl were trained and run with mace-torch 0.3.16
+(with e3nn 0.4.4) and ASE 3.29.0, and the LGPS dynamics also with chgnet 0.4.2; the notebooks in `colab/` install these
+versions on top of the PyTorch of the Colab runtime. The single points of the universal potentials were computed with
+mace-torch 0.3.16, chgnet 0.4.2, matgl 4.0.3, ASE 3.29.0 and PyTorch 2.10.0 (Python 3.11), and MatterSim in a separate
+environment with mattersim 1.2.3 and PyTorch 2.14.1. Analyses that read derived data only, such as
 
 ```
 cd li3ocl && python bracket_vs_rate.py
