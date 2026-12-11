@@ -29,7 +29,7 @@ def _read(fn):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="kinaudit", description="Energy-error contrast dE and path spread sigma_nu.")
+    p = argparse.ArgumentParser(prog="kinaudit", description="Energy-error contrast dE and the upper end of the rate interval.")
     p.add_argument("csv", nargs="?", help="frames table (see module docstring)")
     p.add_argument("--T", type=float, help="temperature, K")
     p.add_argument("--ref", default="E_dft", help="column with the reference energies (default E_dft)")
@@ -52,13 +52,14 @@ def main(argv=None):
     models = a.model or [k for k, v in cols.items() if k not in SKIP | {a.ref} and v.dtype.kind == "f"]
 
     res = [(m, audit((cols[m] - ref)[P], (cols[m] - ref)[~P], T, weights=w, hops=hops)) for m in models]
-    print(f"{'potential':22s} {'dE (meV)':>16s} {'sigma_nu':>9s} {'ln(k/k_ref)':>16s}   vs {a.ref}, T = {T:g} K")
+    print(f"{'potential':22s} {'dE (meV)':>16s} {'ln(k/k_ref)':>16s} {'upper end':>15s} {'sigma_nu':>9s}"
+          f"   vs {a.ref}, T = {T:g} K")
     for m, r in sorted(res, key=lambda t: t[1].dE):
-        flag = "" if r.sign_resolved else "  *"
-        print(f"{m:22s} {r.dE:+8.1f} ± {r.sd_dE:5.1f} {r.sigma_nu:9.2f} {r.ln_k:+8.2f} ± {r.sd_ln_k:.2f}{flag}")
-    if any(not r.sign_resolved for _, r in res):
-        print("* beta|dE| < sigma_nu^2/2: the first-order term alone does not fix the sign")
-
+        flag = "  slow" if r.slow else ""
+        print(f"{m:22s} {r.dE:+8.1f} ± {r.sd_dE:5.1f} {r.ln_k:+8.2f} ± {r.sd_ln_k:.2f} "
+              f"{r.upper:+6.2f} ± {r.sd_upper:4.2f} {r.sigma_nu:9.2f}{flag}")
+    print("ln(k/k_ref): first-order estimate -beta*dE. Upper end: -beta*dE + [Var_nu - Var_basins](beta dV)/2, an upper")
+    print("bound on ln(k/k_ref) to second order, free of far-field noise. 'slow': upper end below zero by > 2 s.e.")
 
 if __name__ == "__main__":
     main()

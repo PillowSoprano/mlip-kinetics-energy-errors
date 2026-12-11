@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kinaudit"
-version = "1.1.0"
-description = "Energy-error contrast and path spread: a kinetic check of machine-learned potentials from single-point energies"
+version = "1.2.0"
+description = "Energy-error contrast: a kinetic check of machine-learned potentials from single-point energies"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT (code); CC BY 4.0 (data)"}

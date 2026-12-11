@@ -9,8 +9,8 @@ authors:
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 repository-code: "https://github.com/PillowSoprano/mlip-kinetics-energy-errors"
-version: "1.1.0"
-# doi: 10.5281/zenodo.XXXXXXX     <- add the concept DOI once Zenodo has minted it
+version: "1.2.0"
+doi: 10.5281/zenodo.25093605
 references:
   - type: article
     title: "Energy errors on transition paths predict kinetic errors of machine-learned potentials"

@@ -1,4 +1,4 @@
-# pip install git+https://github.com/PillowSoprano/mlip-kinetics-energy-errors@v1.1.0
+# pip install git+https://github.com/PillowSoprano/mlip-kinetics-energy-errors@v1.2.0
 from kinaudit import audit, load_example
 
 E = load_example()                     # Li3OCl, 1000 K: 211 PBE single points, energies of ten universal potentials (eV)

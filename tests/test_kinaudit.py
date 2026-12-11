@@ -31,7 +31,16 @@ def test_offset_cancels_and_sign():
     xp, xb = rng.normal(0.05, 0.01, 200), rng.normal(0.0, 0.01, 200)
     a, b = audit(xp, xb, T=500), audit(xp + 3.0, xb + 3.0, T=500)
     assert a.dE == pytest.approx(b.dE) and a.dE == pytest.approx(50, abs=3)
-    assert a.ln_k < 0 and a.sign_resolved
+    assert a.ln_k < 0 and a.slow and a.upper == pytest.approx(a.ln_k + a.second)
+
+
+def test_common_noise_cancels_from_second_order_term():
+    rng = np.random.default_rng(2)
+    loc_p, loc_b = rng.normal(0.02, 0.005, 400), rng.normal(0.0, 0.005, 400)
+    far_p, far_b = rng.normal(0.0, 0.2, 400), rng.normal(0.0, 0.2, 400)     # far-field noise, same on both
+    a = audit(loc_p + far_p, loc_b + far_b, T=1000)
+    assert a.sigma_nu > 2 and a.sigma_basins > 2                             # spreads are set by the far field
+    assert abs(a.second) <= 2 * a.sd_second                                  # the second-order term is not
 
 
 def test_hops_give_each_event_unit_weight():
@@ -44,3 +53,10 @@ def test_hops_give_each_event_unit_weight():
 def test_weights_within_a_hop():
     a = audit([0.0, 0.1], [0.0], T=300, weights=[1, 3], hops=[0, 0])
     assert a.dE == pytest.approx(75.0)
+
+
+def test_equal_spread_gives_no_fast_verdict():
+    # paths and basins equally noisy: the second-order term vanishes, but a negative dE must not read as "fast"
+    rng = np.random.default_rng(3)
+    a = audit(rng.normal(-0.05, 0.05, 400), rng.normal(0.0, 0.05, 400), T=1000)
+    assert a.ln_k > 0 and abs(a.second) <= 2 * a.sd_second and not a.slow
